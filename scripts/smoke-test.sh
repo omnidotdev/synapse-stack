@@ -100,7 +100,7 @@ check_optional "Generate embeddings" "/v1/embeddings" POST \
 echo
 echo "Image generation:"
 check_optional "Generate image" "/v1/images/generations" POST \
-    '{"model":"openai/dall-e-3","prompt":"A red circle on white background","size":"1024x1024","n":1}'
+    '{"model":"openai/gpt-image-2.6-flare","prompt":"A red circle on white background","size":"1024x1024","quality":"low","n":1}'
 
 echo
 echo "Image edits:"
@@ -109,7 +109,7 @@ SMOKE_PNG=$(mktemp --suffix=.png)
 printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==' \
     | base64 -d > "$SMOKE_PNG"
 STATUS=$(curl -s -o /tmp/synapse-smoke-body -w '%{http_code}' -X POST \
-    -F 'model=openai/gpt-image-1-mini' \
+    -F 'model=openai/gpt-image-2.6-flare' \
     -F 'prompt=A red circle in the style of the references' \
     -F "image[]=@${SMOKE_PNG};type=image/png" \
     -F "image[]=@${SMOKE_PNG};type=image/png" \
